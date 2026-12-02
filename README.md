@@ -2,7 +2,7 @@
 
 A personal website and notebook, designed for GitHub Pages. The site serves plain HTML, CSS, and JavaScript, with locally hosted fonts and no runtime framework or external analytics.
 
-The video channel is **Tarun Has No Life**: “I need to touch grass...” The personal site stays under Tarun Ajjarapu’s name, with the channel at `/videos/`. Its name, tagline, and footer line live in `site/config.json`. The channel page has a clearly labeled pre-launch state and planned topics, starting with NixOS; these are topic ideas, not published episodes.
+The video channel is [**Tarun Has No Life**](https://www.youtube.com/@tarunhasnolife): “I need to touch grass...” The personal site stays under Tarun Ajjarapu’s name, with the channel at `/videos/`. Its name, tagline, and footer line live in `site/config.json`. The channel page links directly to YouTube and lists planned topics, starting with NixOS; these are topic ideas, not published episodes.
 
 The homepage is a personal blog: a short introduction, an editorial list of dated posts, topic filters, and a compact search field. Its warm paper and charcoal themes pair Instrument Serif headings with DM Sans controls. Blog articles use serif body text for longer reading. `/writing/` presents the same index so existing links keep working. Search matches literal text without case sensitivity across titles, descriptions, topics, full post text, and code. Results highlight matches and show a body excerpt when useful. `/` focuses search; Escape or the clear button clears the query. The query and topic are stored in the URL for sharing and browser navigation. With JavaScript disabled, all published posts remain linked.
 
@@ -78,7 +78,7 @@ Run the build and preview before committing. Draft and future-dated posts are ex
 
 ## Connect YouTube
 
-When the channel exists, set `youtube` in `site/config.json` to its actual full `https://www.youtube.com/@...` URL and rebuild. The Videos page will show the channel link, the footer will gain a YouTube link. The display name does not reserve a YouTube handle.
+The channel is connected as `https://www.youtube.com/@tarunhasnolife` in `site/config.json`. The Videos page and every page’s footer link to it. To change the destination, update `youtube` and rebuild. Individual videos are listed separately through `site/videos.json`; the channel link does not automatically import uploads.
 
 ## Publish a video on the site
 
@@ -103,7 +103,7 @@ The planned topic list is edited separately in `site/templates/videos.html`, so 
 
 - Judgment Labs is the current role, starting September 2026, based on the supplied update.
 - Databricks is listed as a previous role starting February 2026; an exact departure month has not been assumed.
-- The inference-runtime blog was requested as the first example post. Its technical claims link to primary sources; its scheduling and memory examples are illustrative, not benchmarks or claims about work at Judgment Labs. `_template.md` remains an unpublished authoring template. No videos have been published.
+- The inference-runtime blog was requested as the first example post. Its technical claims link to primary sources; its scheduling and memory examples are illustrative, not benchmarks or claims about work at Judgment Labs. `_template.md` remains an unpublished authoring template. No individual videos are listed on the site yet.
 - Contact currently goes through LinkedIn. The supplied résumé email used `gmail.edu`, so it has not been used as a working address.
 - Typography: Instrument Serif for editorial headings, Georgia for article body text, DM Sans for controls, and system monospace for the terminal. Font licenses are included in `assets/fonts/`.
 - The updated portrait is `images/profile-portrait.png`, prepared from the supplied group photo with built-in ImageGen. See `site/portrait-edit.txt` for the edit prompt. The old portrait is retained as an unused source asset.

@@ -40,6 +40,12 @@ class PublishingTests(unittest.TestCase):
         self.source = Path(self.temp.name) / "source"
         self.output = Path(self.temp.name) / "public"
         shutil.copytree(ROOT / "site", self.source)
+        # Exercise the pre-launch and connected-channel states independently of
+        # the live site's channel configuration.
+        config_path = self.source / "config.json"
+        config = json.loads(config_path.read_text())
+        config["youtube"] = ""
+        config_path.write_text(json.dumps(config))
         # Publishing fixtures stay independent of the real blog's growing catalog.
         # Keep the reusable draft so every build exercises its exclusion.
         for post in (self.source / "posts").glob("*.md"):
@@ -185,6 +191,10 @@ let answer = 42;
         config_path.write_text(json.dumps(config))
         self.build()
         self.assertIn('href="https://www.youtube.com/@example-test-channel"', (self.output / "videos/index.html").read_text())
+        self.assertIn("ON YOUTUBE", (self.output / "videos/index.html").read_text())
+        self.assertNotIn("hasn’t launched", (self.output / "videos/index.html").read_text())
+        for page in self.output.rglob("*.html"):
+            self.assertIn('href="https://www.youtube.com/@example-test-channel"', page.read_text())
         self.assertNotIn("COMING SOON TO YOUTUBE", (self.output / "index.html").read_text())
         self.post("invalid-category", category="Typo")
         with self.assertRaisesRegex(ValueError, "category must be"):

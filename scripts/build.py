@@ -196,7 +196,7 @@ def build(output, today):
     )
     video_context = {
         "video_status": "ON YOUTUBE" if youtube or videos else "CHANNEL COMING SOON",
-        "video_message": "Published technical breakdowns." if videos else ("The channel is live. The first video is in progress." if youtube else "The channel hasn’t launched yet. Planned topics are listed below."),
+        "video_message": "Published technical breakdowns." if videos else ("Follow the channel on YouTube." if youtube else "The channel hasn’t launched yet. Planned topics are listed below."),
         "video_link": f'<a class="button" href="{escape(youtube, quote=True)}" target="_blank" rel="noopener noreferrer">Visit the channel <span aria-hidden="true">↗</span></a>' if youtube else ('<a class="button" href="#episodes">Watch the videos <span aria-hidden="true">↓</span></a>' if videos else '<a class="button" href="#rabbit-holes">View planned topics <span aria-hidden="true">↓</span></a>'),
         "published_videos": '<section class="published-videos wrap" id="episodes" aria-labelledby="episodes-title"><div class="section-heading"><div><p class="eyebrow muted">PUBLISHED</p><h2 id="episodes-title">Videos.</h2></div></div>' + video_cards + '</section>' if videos else "",
     }
